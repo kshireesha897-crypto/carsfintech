@@ -1,0 +1,45 @@
+CARS FINTECH ADMIN DASHBOARD — FIREBASE SETUP
+
+IMPORTANT
+The admin dashboard uses the Firebase project already configured in js/firebase-config.js. It uses Firebase Authentication, Cloud Firestore and Firebase Storage. A dashboard login screen alone is NOT sufficient security; the rules below must be published before using real customer data.
+
+1) Create / authorize the admin account
+- Open Firebase Console: https://console.firebase.google.com/
+- Select project: carsfintech-af79d
+- Authentication > Sign-in method: enable Email/Password.
+- Authentication > Users: add your admin account (or create it using the Firebase Authentication flow).
+- Open that user and copy the UID.
+- In js/admin.js, replace REPLACE_WITH_ADMIN_FIREBASE_UID with that exact UID.
+- Do not share the admin password or UID publicly.
+
+2) Enable Firestore
+- Firebase Console > Build > Firestore Database > Create database.
+- Choose your production region and finish setup.
+- Open Rules and publish firestore.rules from this folder after replacing ADMIN_UID with the same UID.
+
+3) Enable Storage
+- Firebase Console > Build > Storage > Get started.
+- Open Storage Rules and publish storage.rules after replacing ADMIN_UID with the same UID.
+
+4) Rules to publish
+- firestore.rules and storage.rules are included in this package.
+- Replace ADMIN_UID in BOTH files with your admin user's UID.
+- These rules allow only that signed-in admin UID to read/write the cars collection and car images. Public website visitors cannot read/write these records with these starter rules. If you later want approved cars publicly visible, add a separate public read rule limited to status == 'live'.
+
+5) Run locally
+- Open PowerShell in the carsfintech_site folder.
+- Run: python -m http.server 8000
+- Website: http://localhost:8000
+- Admin: http://localhost:8000/admin.html
+- Sign in with the authorized admin email/password.
+
+6) Dashboard functions
+- Add car listing uploads photos to Firebase Storage and saves a pending record to Firestore.
+- Approve changes status to live; Reject changes status to rejected; Mark sold changes status to sold.
+- Search and status tabs filter the saved records.
+- Dashboard counts and recent listings are read from Firestore.
+
+LIMITATIONS IN THIS FIRST ADMIN BUILD
+- Enquiries, service requests, user directory, activity history, app download and backup pages are placeholders. The existing public site currently sends enquiries to WhatsApp rather than saving them to Firestore.
+- Existing sample car cards on the public website are still illustrative static content; the new admin listings are stored in Firestore but are not yet rendered on the public Buy Cars section. A public inventory integration and matching Firestore public-read rules are a separate next step.
+- Never store passwords in Firestore or expose Firebase service-account private keys in browser files.

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#063a2c">
+  <meta name="description" content="CarsFintech — car finance, loans, and buy and sell car services in Hyderabad, India.">
+  <title>CarsFintech — Car Finance, Loans, Buy & Sell Cars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div data-include="components/header.html"></div>
+  <main id="home">
+    <div data-include="components/hero.html"></div>
+    <div data-include="components/cars.html"></div>
+    <div data-include="components/banks.html"></div>
+    <div data-include="components/car-finance.html"></div>
+    <div data-include="components/loan.html"></div>
+    <div data-include="components/other-loans.html"></div>
+    <div data-include="components/careers.html"></div>
+    <div data-include="components/about-contact.html"></div>
+    
+    
+    <section id="customerDashboard" class="customer-dashboard hidden">
+      <div class="container">
+        <div class="dashboard-topline"><div><span class="auth-eyebrow">CUSTOMER WORKSPACE</span><h1>Welcome back, <span id="dashboardName">Customer</span></h1><p>Your CarsFintech account at a glance.</p></div><button class="btn outline" id="dashboardHomeBtn" type="button"><i class="fa-solid fa-house"></i> Back to website</button></div>
+        <div class="dashboard-metrics">
+          <article class="dashboard-metric"><span class="metric-icon"><i class="fa-solid fa-car-side"></i></span><div><small>My car enquiries</small><strong>Track your interest</strong><p>Keep your car journey moving.</p></div></article>
+          <article class="dashboard-metric"><span class="metric-icon gold-icon"><i class="fa-solid fa-calculator"></i></span><div><small>Loan & finance</small><strong>Explore your options</strong><p>Find a finance solution that fits.</p></div></article>
+          <article class="dashboard-metric"><span class="metric-icon"><i class="fa-solid fa-clipboard-list"></i></span><div><small>My orders</small><strong id="dashboardOrdersLabel">Your activity</strong><p>Order history will appear here when available.</p></div></article>
+        </div>
+        <div class="dashboard-lower-grid">
+          <article class="dashboard-panel"><div class="dashboard-panel-head"><div><span class="auth-eyebrow">ACCOUNT</span><h2>Personal details</h2></div><button class="text-link" id="dashboardProfileBtn" type="button">View profile <i class="fa-solid fa-arrow-right"></i></button></div><div class="dashboard-user-line"><span class="dashboard-user-avatar" id="dashboardAvatar">CF</span><div><strong id="dashboardProfileName">Customer</strong><p id="dashboardProfileEmail">—</p></div></div></article>
+          <article class="dashboard-panel dashboard-help"><span class="auth-eyebrow">NEED A HAND?</span><h2>We are here to help.</h2><p>Talk to the CarsFintech team about car buying, selling or finance.</p><a class="btn primary" href="https://wa.me/919346204008?text=Hello%20CarsFintech%2C%20I%20need%20help%20with%20my%20account." target="_blank" rel="noopener">Contact support <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-include="components/footer.html"></div>
+  <a class="wa" href="https://wa.me/919346204008?text=Hello%20CarsFintech%2C%20I%20need%20help." target="_blank" rel="noopener">☏ Chat on WhatsApp</a>
+  <div class="modal" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Send an enquiry</h3><button class="close" data-close="enquiryModal" aria-label="Close">×</button></div><form class="modal-form" id="enquiryForm"><div class="field"><label>Enquiry</label><input id="selectedItem" readonly></div><div class="field"><label>Your name</label><input id="buyerName" required placeholder="Your full name"></div><div class="field"><label>Phone number</label><input id="buyerPhone" required pattern="[0-9+ ]{10,15}" placeholder="Your phone number"></div><div class="field"><label>Message</label><textarea id="buyerMessage" placeholder="Write your message"></textarea></div><button class="btn primary" type="submit">Continue on WhatsApp ↗</button></form></div></div>
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box auth-box auth-premium">
+      <div class="auth-brand-panel">
+        <span class="auth-brand-kicker">CARS FINTECH · CUSTOMER PORTAL</span>
+        <h2>Every journey<br><em>starts with trust.</em></h2>
+        <p>Manage your car finance journey, enquiries and account details in one secure place.</p>
+        <div class="auth-brand-points"><span><i class="fa-solid fa-shield-halved"></i> Secure access</span><span><i class="fa-solid fa-car-side"></i> Your car journey</span></div>
+      </div>
+      <div class="auth-content">
+        <div class="modal-head"><div><span class="auth-eyebrow">WELCOME TO CARSFINTECH</span><h3 id="authTitle">Your account</h3></div><button class="close" data-close="authModal" aria-label="Close">×</button></div>
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-view="login" type="button">Login</button><button class="auth-tab" data-auth-view="register" type="button">Create account</button></div>
+        <form class="auth-form" id="loginForm">
+          <div class="field"><label for="loginEmail">Email address</label><input type="email" id="loginEmail" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password"></div>
+          <label class="auth-consent"><input type="checkbox" id="loginOptin" data-testid="auth-optin-checkbox" required><span>I agree to the Terms of Service and Privacy Policy.</span></label>
+          <button class="btn primary auth-submit" type="submit">Login securely <i class="fa-solid fa-arrow-right"></i></button>
+          <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+          <button class="google-auth-btn" type="button" data-google-auth><span class="google-g">G</span> Continue with Google</button>
+          <button class="text-link auth-text-button" type="button" id="forgotBtn">Forgot password?</button>
+        </form>
+        <form class="auth-form hidden" id="registerForm">
+          <div class="field"><label for="registerName">Full name</label><input id="registerName" autocomplete="name" required placeholder="Your full name"></div>
+          <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="registerPassword">Create password</label><input id="registerPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="At least 6 characters"></div>
+          <label class="auth-consent"><input type="checkbox" id="registerOptin" data-testid="auth-optin-checkbox" required><span>I agree to the Terms of Service and Privacy Policy.</span></label>
+          <button class="btn primary auth-submit" type="submit">Create my account <i class="fa-solid fa-arrow-right"></i></button>
+          <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+          <button class="google-auth-btn" type="button" data-google-auth><span class="google-g">G</span> Sign up with Google</button>
+        </form>
+       
+        <p class="fineprint" id="authStatus">Your information is protected by secure authentication.</p>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-box profile-modal-box"><div class="modal-head"><div><span class="auth-eyebrow">ACCOUNT DETAILS</span><h3 id="profileModalTitle">My Profile</h3></div><button class="close" data-close="profileModal" aria-label="Close">×</button></div>
+      <div class="profile-avatar" id="profileAvatar">CF</div><h3 class="profile-display-name" id="profileDisplayName">Customer</h3><p class="profile-subtitle">CarsFintech customer account</p>
+      <div class="profile-details"><div><span>Full name</span><strong id="profileNameValue">—</strong></div><div><span>Email address</span><strong id="profileEmailValue">—</strong></div><div><span>Phone number</span><strong id="profilePhoneValue">—</strong></div></div>
+      <button class="btn primary profile-done" data-close="profileModal" type="button">Done</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="js/app.js"></script>
+
+
+
+</body></html>

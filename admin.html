@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063a2c">
+<title>CarsFintech Admin Panel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+<section class="login-screen" id="loginScreen">
+  <form class="login-card" id="adminLoginForm">
+    <div class="login-mark">
+      <img src="assets/carsnewlpogo.png" alt="CARS FINTECH Logo">
+    </div>
+
+    <h1>Admin Panel</h1>
+    <p class="muted">Sign in with your authorized admin account.</p>
+
+    <label>Email address
+      <input id="adminEmail" type="email" required autocomplete="username" placeholder="admin@example.com">
+    </label>
+
+    <label>Password
+      <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
+    </label>
+
+    <button class="primary-btn full" type="submit">
+      Sign in <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+    <p class="login-error" id="loginError"></p>
+  </form>
+</section>
+
+<!-- ADMIN APP -->
+<div class="app-shell hidden" id="adminApp">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="side-brand">
+      <span class="brand-icon">
+        <img src="assets/carsnewlpogo.png" alt="CARS FINTECH Logo">
+      </span>
+
+      <span><small>ADMIN PANEL</small></span>
+
+      <button class="side-close" id="sideClose" aria-label="Close menu">×</button>
+    </div>
+
+    <nav class="side-nav">
+
+      <p class="nav-caption">MANAGEMENT</p>
+
+      <button class="nav-item active" data-page="dashboard">
+        <i class="fa-solid fa-chart-column"></i> Dashboard
+      </button>
+
+      <button class="nav-item" data-page="ads">
+        <i class="fa-solid fa-car"></i> Ads
+        <span class="nav-count" id="pendingCount">0</span>
+      </button>
+
+      <button class="nav-item" data-page="offers">
+        <i class="fa-solid fa-image"></i> Manage Offers
+      </button>
+
+      <button class="nav-item" data-page="enquiries">
+        <i class="fa-regular fa-message"></i> Enquiries
+      </button>
+
+      <button class="nav-item" data-page="services">
+        <i class="fa-solid fa-headset"></i> Service requests
+      </button>
+
+      <button class="nav-item" data-page="users">
+        <i class="fa-solid fa-users"></i> Users
+      </button>
+
+      <p class="nav-caption extra-caption">SYSTEM</p>
+
+      <button class="nav-item" data-page="master">
+        <i class="fa-solid fa-list-ul"></i> Master data
+      </button>
+
+      <button class="nav-item" data-page="activity">
+        <i class="fa-solid fa-clock-rotate-left"></i> Activity
+      </button>
+
+      <button class="nav-item" data-page="password">
+        <i class="fa-solid fa-user-shield"></i> Password log
+      </button>
+
+      <button class="nav-item" data-page="app">
+        <i class="fa-solid fa-mobile-screen-button"></i> App download
+      </button>
+
+      <button class="nav-item" data-page="backups">
+        <i class="fa-solid fa-shield-halved"></i> Backups
+      </button>
+
+    </nav>
+
+    <div class="side-bottom">
+      <div class="admin-avatar">A</div>
+
+      <div class="admin-ident">
+        <b id="adminIdentity">Administrator</b>
+        <small>Authorized admin</small>
+      </div>
+
+      <button class="logout-btn" id="logoutBtn" title="Sign out">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <header class="topbar">
+
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div>
+        <span class="top-kicker">CARS FINTECH / ADMIN</span>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+
+      <div class="top-actions">
+        <span class="connection" id="connectionState">
+          <i></i> Connecting
+        </span>
+
+        <button class="icon-btn" id="refreshBtn" title="Refresh">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+
+    </header>
+
+    <div class="content-area">
+
+      <!-- DASHBOARD -->
+      <section class="page-section" id="page-dashboard">
+
+        <div class="welcome-row">
+          <div>
+            <h1>Welcome back</h1>
+            <p>Here is what's happening with your car marketplace.</p>
+          </div>
+
+          <button class="primary-btn" id="addCarTop">
+            <i class="fa-solid fa-plus"></i> Add car listing
+          </button>
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span class="stat-icon green"><i class="fa-solid fa-car"></i></span>
+            <span class="stat-label">Total ads</span>
+            <strong id="statTotal">0</strong>
+            <small>All car listings</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon amber"><i class="fa-regular fa-clock"></i></span>
+            <span class="stat-label">Pending review</span>
+            <strong id="statPending">0</strong>
+            <small>Waiting for approval</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon blue"><i class="fa-solid fa-circle-check"></i></span>
+            <span class="stat-label">Live ads</span>
+            <strong id="statLive">0</strong>
+            <small>Visible inventory</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon violet"><i class="fa-solid fa-tag"></i></span>
+            <span class="stat-label">Cars sold</span>
+            <strong id="statSold">0</strong>
+            <small>Marked as sold</small>
+          </article>
+
+        </div>
+
+        <div class="dashboard-lower">
+
+          <div class="panel-card">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent ads</h3>
+                <p>Latest vehicle submissions</p>
+              </div>
+
+              <button class="subtle-btn" data-goto="ads">
+                View all <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div id="recentAds" class="recent-list">
+              <div class="empty-state">No listings yet. Add your first car listing.</div>
+            </div>
+          </div>
+
+          <div class="panel-card quick-card">
+            <div class="panel-heading">
+              <div>
+                <h3>Quick actions</h3>
+                <p>Common admin tasks</p>
+              </div>
+            </div>
+
+            <button class="quick-action" id="quickAdd">
+              <span><i class="fa-solid fa-plus"></i></span>
+              <b>Add a car listing</b>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="quick-action" data-goto="ads">
+              <span><i class="fa-solid fa-clipboard-check"></i></span>
+              <b>Review pending ads</b>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="quick-action" data-goto="enquiries">
+              <span><i class="fa-regular fa-message"></i></span>
+              <b>View enquiries</b>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="secure-note">
+              <i class="fa-solid fa-lock"></i>
+              <span>Admin access is restricted to the authorized Firebase account.</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ADS -->
+      <section class="page-section hidden" id="page-ads">
+
+        <div class="ads-toolbar">
+          <div>
+            <p id="adsTotalLabel">0 ads</p>
+          </div>
+
+          <div class="ads-actions">
+            <label class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="searchAds" placeholder="Search car, seller, phone or #id">
+            </label>
+
+            <button class="primary-btn" id="addCarBtn">
+              <i class="fa-solid fa-plus"></i> Add car
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs" id="statusTabs">
+          <button class="status-tab active" data-status="all">All <span id="countAll">0</span></button>
+          <button class="status-tab" data-status="pending">Pending <span id="countPending">0</span></button>
+          <button class="status-tab" data-status="live">Live <span id="countLive">0</span></button>
+          <button class="status-tab" data-status="rejected">Rejected <span id="countRejected">0</span></button>
+          <button class="status-tab" data-status="sold">Sold <span id="countSold">0</span></button>
+          <button class="status-tab" data-status="draft">Drafts <span id="countDraft">0</span></button>
+        </div>
+
+        <div id="adsList" class="ads-list">
+          <div class="empty-state">Loading listings...</div>
+        </div>
+
+      </section>
+
+     
+
+
+
+<!-- MANAGE OFFERS -->
+<section class="page-section hidden" id="page-offers">
+  <div class="panel-card">
+
+    <div class="panel-heading">
+      <div>
+        <h3>Manage Website Offer</h3>
+        <p>Manage the existing Customer Hero Offer Card.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <label class="wide upload-label">
+        Select Offer Image
+        <input type="file" id="offerImage" accept="image/*">
+        <small>Maximum image size: 5 MB.</small>
+      </label>
+
+      <div class="wide" id="offerPreview"
+           style="margin-top:12px;max-width:400px">
+      </div>
+
+      <div class="wide"
+           style="display:flex;gap:12px;flex-wrap:wrap;margin-top:15px">
+
+        <button type="button" class="primary-btn" id="uploadOfferBtn">
+          Upload Image
+        </button>
+
+        <button type="button" class="primary-btn" id="saveOfferBtn">
+          Save Offer
+        </button>
+
+        <button type="button" class="subtle-btn" id="updateOfferBtn">
+          Update Image
+        </button>
+
+        <button type="button" class="subtle-btn" id="toggleOfferBtn">
+          Offer OFF
+        </button>
+
+        <button type="button" class="subtle-btn"
+                id="deleteOfferBtn"
+                style="color:#dc2626;border:1px solid #dc2626">
+          Delete Offer
+        </button>
+
+      </div>
+
+      <p class="form-message wide" id="offerMessage"></p>
+
+    </div>
+
+    <div style="margin-top:30px">
+      <div class="panel-heading">
+        <div>
+          <h3>Current Website Offer</h3>
+          <p>Currently saved offer image and status.</p>
+        </div>
+      </div>
+
+      <div id="currentOffer" style="margin-top:15px">
+        No offer uploaded yet.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  </main>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+
+</body>
+</html>

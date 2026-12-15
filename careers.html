@@ -1,0 +1,89 @@
+
+<section id="careers" class="benefits">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Careers at CarsFintech</div>
+        <h2>Discover Your Next Opportunity</h2>
+        <p>Interested in working with our team? Share your details and Google Drive resume link.</p>
+      </div>
+    </div>
+
+    <div class="career-wrap">
+      <div class="career-note">
+        <div class="benefit-icon">✦</div>
+        <h3>Build your journey with us</h3>
+        <p>We welcome applications from motivated candidates interested in customer support, sales, operations, marketing and technology.</p>
+        <p><b>Application email:</b>
+          <a class="text-link" href="mailto:carsfintech@gmail.com">carsfintech@gmail.com</a>
+        </p>
+        <p class="fineprint">Submit your details and Google Drive resume link to apply for a position at CarsFintech.</p>
+      </div>
+
+      <form class="career-form" id="careerForm">
+
+        <div class="field">
+          <label>Full Name</label>
+          <input name="name" required placeholder="Enter your full name">
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <input name="email" type="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label>Mobile Number</label>
+          <input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" placeholder="Enter phone number">
+        </div>
+
+        <div class="field">
+          <label>Position Applying For</label>
+          <select name="role" required>
+            <option value="">Select a position</option>
+            <option>Sales Executive</option>
+            <option>Customer Support</option>
+            <option>Digital Marketing Executive</option>
+            <option>Operations Executive</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Qualification</label>
+          <input name="qualification" required placeholder="Enter your qualification">
+        </div>
+
+        <div class="field">
+          <label>Experience</label>
+          <input name="experience" placeholder="Fresher / 1 Year / 2 Years">
+        </div>
+
+        <div class="field">
+          <label>Google Drive Resume Link</label>
+          <input
+            type="url"
+            name="resume_link"
+            required
+            placeholder="Paste your Google Drive resume link"
+          >
+          <small class="fineprint">Make sure your Google Drive link permission is set to Anyone with the link.</small>
+        </div>
+
+        <div class="field">
+          <label>Message</label>
+          <textarea name="message" placeholder="Briefly tell us about yourself"></textarea>
+        </div>
+
+        <button class="btn primary" type="submit">
+          Submit Application ↗
+        </button>
+
+        <small class="fineprint" id="careerStatus">
+          Please provide your Google Drive resume link before submitting.
+        </small>
+
+      </form>
+    </div>
+  </div>
+</section>
